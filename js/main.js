@@ -1,7 +1,8 @@
+
 /* =========================================================
    LEANFOSPACE · main.js
    1. Configuración
-   2. Última novedad (directo + botones)
+   2. Última novedad (directo + último video)
    3. Enlaces externos en pestaña nueva
    4. Daily Click
    5. Iniciar la página
@@ -11,13 +12,10 @@
 /* ---------- 1. CONFIGURACIÓN ---------- */
 
 const CONFIG = {
-  twitch: "Leanfo_",    // tu canal de Twitch
-  youtube: "@leanf01",  // tu canal de YouTube
+  twitch: "Leanfo_",
 
-  // Opcionales: si los completás, los botones van directo a ese video / VOD.
-  // Si los dejás vacíos, van a la lista de tu canal (lo más nuevo aparece primero).
-  ultimoVideoId: "",    // ID de YouTube: lo que va después de "v=" en el link
-  ultimoVodId: "",      // número del link twitch.tv/videos/NÚMERO
+  youtubeHandle: "@leanf01",
+  youtubeApiKey: "PEGÁ_TU_NUEVA_API_KEY",
 
   proximoStream: "Streams: capaz todos los días a las 18:00 hs (Argentina)"
 };
@@ -25,92 +23,157 @@ const CONFIG = {
 
 /* ---------- 2. ÚLTIMA NOVEDAD ---------- */
 
-function enlaceUltimoVideo() {
-  if (/^[\w-]{11}$/.test(CONFIG.ultimoVideoId)) {
-    return "https://www.youtube.com/watch?v=" + CONFIG.ultimoVideoId;
+// Busca automáticamente el último video de YouTube.
+async function obtenerUltimoVideo() {
+  const apiKey = CONFIG.youtubeApiKey;
+  const handle = CONFIG.youtubeHandle;
+
+  if (!apiKey || apiKey === "PEGÁ_TU_NUEVA_API_KEY") {
+    throw new Error("Falta configurar la API Key de YouTube.");
   }
-  return "https://www.youtube.com/" + CONFIG.youtube + "/videos";
+
+  // Primero obtenemos la playlist de videos subidos del canal.
+  const canalURL = new URL(
+    "https://www.googleapis.com/youtube/v3/channels"
+  );
+
+  canalURL.search = new URLSearchParams({
+    part: "contentDetails",
+    forHandle: handle,
+    key: apiKey
+  });
+
+  const respuestaCanal = await fetch(canalURL);
+
+  if (!respuestaCanal.ok) {
+    throw new Error("No se pudo consultar el canal de YouTube.");
+  }
+
+  const datosCanal = await respuestaCanal.json();
+  const canal = datosCanal.items?.[0];
+
+  if (!canal) {
+    throw new Error("No se encontró el canal de YouTube.");
+  }
+
+  const playlistId = canal.contentDetails.relatedPlaylists.uploads;
+
+  // Después buscamos el video más reciente de esa playlist.
+  const videosURL = new URL(
+    "https://www.googleapis.com/youtube/v3/playlistItems"
+  );
+
+  videosURL.search = new URLSearchParams({
+    part: "snippet",
+    playlistId: playlistId,
+    maxResults: "1",
+    key: apiKey
+  });
+
+  const respuestaVideos = await fetch(videosURL);
+
+  if (!respuestaVideos.ok) {
+    throw new Error("No se pudo consultar el último video.");
+  }
+
+  const datosVideos = await respuestaVideos.json();
+  const video = datosVideos.items?.[0];
+
+  if (!video) {
+    throw new Error("No hay videos disponibles en el canal.");
+  }
+
+  const videoId = video.snippet.resourceId.videoId;
+
+  return {
+    id: videoId,
+    titulo: video.snippet.title,
+    enlace: "https://www.youtube.com/watch?v=" + videoId
+  };
 }
 
-function enlaceUltimoVod() {
-  if (/^\d{6,12}$/.test(CONFIG.ultimoVodId)) {
-    return "https://www.twitch.tv/videos/" + CONFIG.ultimoVodId;
+
+// Actualiza el botón con el último video encontrado.
+async function actualizarUltimoVideo() {
+  const botonVideo = document.getElementById("btn-video");
+
+  if (!botonVideo) return;
+
+  // Si falla la consulta, al menos lleva al canal.
+  botonVideo.href =
+    "https://www.youtube.com/" + CONFIG.youtubeHandle + "/videos";
+
+  try {
+    const video = await obtenerUltimoVideo();
+
+    botonVideo.href = video.enlace;
+    botonVideo.title = video.titulo;
+
+    console.log("Último video actualizado:", video.titulo);
+
+  } catch (error) {
+    console.error("Error al actualizar YouTube:", error);
   }
-  return "https://www.twitch.tv/" + CONFIG.twitch + "/videos?filter=archives&sort=time";
 }
 
+
+// Reproductor y estado de Twitch.
 function iniciarDirecto() {
   const caja = document.querySelector(".directo");
   const titulo = document.getElementById("directo-titulo");
   const detalle = document.getElementById("directo-detalle");
-  const botonCanal = document.getElementById("btn-canal");
 
   if (!caja || !titulo || !detalle) return;
 
-  let resuelto = false;
-
-  function enDirecto() {
-    resuelto = true;
+  const mostrarOnline = () => {
     caja.classList.add("es-directo");
-  }
+    titulo.textContent = "¡ESTOY EN DIRECTO!";
+    detalle.textContent = "¡Pasá a saludar a la manada!";
+  };
 
-  function fueraDeDirecto() {
-    resuelto = true;
+  const mostrarOffline = () => {
     caja.classList.remove("es-directo");
     titulo.textContent = "No estoy en directo";
-    detalle.textContent = CONFIG.proximoStream;
-    if (botonCanal) botonCanal.hidden = true;
-  }
+    detalle.textContent =
+      "Puede que prenda a las 18:00 o 19:00 hs (ARG).";
+  };
 
-  function sinComprobar() {
-    if (resuelto) return;
-    caja.classList.remove("es-directo");
-    titulo.textContent = "No se pudo comprobar el directo";
-    detalle.textContent = "Mirá mi canal por si estoy en vivo";
-    if (botonCanal) botonCanal.hidden = false;
-  }
-
-  // Sin el script de Twitch (bloqueador, sin conexión) o con la página
-  // abierta desde un archivo (sin dominio), Twitch no deja cargar el reproductor.
-  if (typeof Twitch === "undefined" || !location.hostname) {
-    sinComprobar();
+  if (typeof Twitch === "undefined") {
+    titulo.textContent = "No se pudo conectar con Twitch";
+    detalle.textContent = "Podés entrar a mi canal igualmente.";
     return;
   }
 
-  const embed = new Twitch.Embed("twitch-embed", {
+  const player = new Twitch.Player("twitch-embed", {
     width: "100%",
     height: "100%",
     channel: CONFIG.twitch,
     parent: [location.hostname],
-    layout: "video",
     autoplay: true,
     muted: true
   });
 
-  embed.addEventListener(Twitch.Embed.VIDEO_READY, () => {
-    const reproductor = embed.getPlayer();
-    reproductor.addEventListener(Twitch.Player.ONLINE, enDirecto);
-    reproductor.addEventListener(Twitch.Player.OFFLINE, fueraDeDirecto);
-  });
-
-  // Si en 10 segundos Twitch no avisó nada, mostramos el aviso neutro
-  setTimeout(sinComprobar, 10000);
+  player.addEventListener(Twitch.Player.ONLINE, mostrarOnline);
+  player.addEventListener(Twitch.Player.OFFLINE, mostrarOffline);
+  player.addEventListener(Twitch.Player.ENDED, mostrarOffline);
 }
 
+
+// Inicializa los botones de la sección.
 function iniciarNovedad() {
-  const botonVideo = document.getElementById("btn-video");
-  const botonVod = document.getElementById("btn-vod");
   const botonCanal = document.getElementById("btn-canal");
 
-  if (botonVideo) botonVideo.href = enlaceUltimoVideo();
-  if (botonVod) botonVod.href = enlaceUltimoVod();
-  if (botonCanal) botonCanal.href = "https://www.twitch.tv/" + CONFIG.twitch;
+  if (botonCanal) {
+    botonCanal.href =
+      "https://www.twitch.tv/" + CONFIG.twitch;
+  }
 
+  actualizarUltimoVideo();
   iniciarDirecto();
 }
 
 
-/* ---------- 3. ENLACES EXTERNOS EN PESTAÑA NUEVA ---------- */
+/* ---------- 3. ENLACES EXTERNOS ---------- */
 
 function abrirEnlacesEnPestanaNueva() {
   document.querySelectorAll('a[href^="http"]').forEach((enlace) => {
@@ -125,6 +188,7 @@ function abrirEnlacesEnPestanaNueva() {
 function iniciarDailyClick() {
   const boton = document.getElementById("daily");
   const contador = document.getElementById("cnt");
+  const sonido = document.getElementById("beeh-sound");
 
   if (!boton || !contador) return;
 
@@ -132,8 +196,21 @@ function iniciarDailyClick() {
 
   boton.addEventListener("click", () => {
     clics++;
+
     contador.textContent = clics;
-    boton.textContent = clics > 2 ? "¡BÉÉÉ! 🐑" : "GRACIAS :)";
+
+    boton.textContent = clics > 2
+      ? "¡BÉÉÉ! 🐑"
+      : "GRACIAS :)";
+
+    if (sonido) {
+      sonido.pause();
+      sonido.currentTime = 0;
+
+      sonido.play().catch((error) => {
+        console.warn("No se pudo reproducir el balido:", error);
+      });
+    }
   });
 }
 
@@ -142,7 +219,7 @@ function iniciarDailyClick() {
 
 function iniciarLeanfoSpace() {
   iniciarNovedad();
-  abrirEnlacesEnPestanaNueva();  // después de iniciarNovedad, que completa los links
+  abrirEnlacesEnPestanaNueva();
   iniciarDailyClick();
 }
 

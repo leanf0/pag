@@ -1,183 +1,296 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Página de Leanfo_, vtuber carnero escalador en Twitch: redes, música, novedades y la manada de los corderitos.">
   <title>LEANFOSPACE</title>
-  <meta name="description" content="Página de Leanfo_, vtuber carnero escalador en Twitch: redes, última novedad, música y la manada de los corderitos.">
+
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🐏%3C/text%3E%3C/svg%3E">
 
-  <!-- Tipografías -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Share+Tech+Mono&display=swap">
 
-  <!-- Estilos -->
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 <div class="page">
 
-  <p class="updated">LAST UPDATED: 17 DIC 2026</p>
+  <p class="updated">LAST UPDATED: 19 DIC 2026</p>
 
-  <!-- ============ BARRA SUPERIOR ============ -->
+  <!-- BARRA SUPERIOR -->
   <header class="top">
     <h1>LEANFOSPACE</h1>
-    <!-- Decorativo: por ahora el buscador no hace nada -->
+
     <div class="tsearch">
       <input type="search" placeholder="buscar una cumbre..." aria-label="Buscar">
       <button type="button" aria-label="Buscar">⌕</button>
     </div>
+
     <button class="daily" id="daily" type="button">DAILY CLICK</button>
-    <div class="sq"></div><div class="sq"></div>
+    <audio id="beeh-sound" preload="auto">
+  <source src="assets/audio/beeh.mp3" type="audio/mpeg">
+</audio>
+
+    <div class="sq"></div>
+    <div class="sq"></div>
   </header>
 
   <main class="cols">
 
-    <!-- ============ COLUMNA IZQUIERDA: perfil, enlaces, canción, corderitos ============ -->
+    <!-- COLUMNA IZQUIERDA -->
     <section class="col">
 
-      <!-- Perfil -->
+      <!-- PERFIL -->
       <article class="card dark card--avatar">
         <div class="pad">
           <div class="avatar">
             <img src="assets/img/avatar.webp" alt="Leanfo_">
           </div>
+
           <div class="pill">&gt;&gt; <u>ÉL</u>, edad 19</div>
         </div>
+
         <span class="sticker sticker--oveja-izq" aria-hidden="true">🐏</span>
       </article>
 
-      <!-- Enlaces (se abren en pestaña nueva: lo hace js/main.js) -->
+      <!-- ENLACES -->
       <article class="card dark">
         <h2 class="bar bar--sm">&gt;&gt; ENLACES</h2>
+
         <div class="pad links">
-          <a href="https://www.twitch.tv/Leanfo_"><span>Twitch</span><span>→</span></a>
-          <a href="https://www.youtube.com/@leanf01"><span>YouTube</span><span>→</span></a>
-          <a href="https://x.com/Leanfo04"><span>Twitter</span><span>→</span></a>
-          <a href="https://www.tiktok.com/@leanfo_vt"><span>Tiktok</span><span>→</span></a>
+          <a href="https://www.twitch.tv/Leanfo_">
+            <span>Twitch</span><span>→</span>
+          </a>
+
+          <a href="https://www.youtube.com/@leanf01">
+            <span>YouTube</span><span>→</span>
+          </a>
+
+          <a href="https://x.com/Leanfo04">
+            <span>Twitter</span><span>→</span>
+          </a>
+
+          <a href="https://www.tiktok.com/@leanfo_vt">
+            <span>TikTok</span><span>→</span>
+          </a>
         </div>
       </article>
 
-      <!-- Última canción -->
-      <article class="card dark">
-        <h2 class="bar bar--sm">&gt;&gt; ÚLTIMA CANCIÓN 🎧</h2>
-        <div class="pad song">
-          <div class="cover">♪</div>
-          <div class="sinfo">
-            <b>Nombre de la canción</b>
-            <span>Artista</span>
-            <span>escuchada hace un rato</span>
-            <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          </div>
-        </div>
-        <div class="pad pad--sin-arriba"><a class="btn" href="#">ABRIR EN SPOTIFY →</a></div>
-      </article>
+      <!-- CANCIÓN MAS ESCUCHADA -->
+<article class="card dark">
+  <h2 class="bar bar--sm">&gt;&gt; CANCIÓN MÁS ESCUCHADA</h2>
 
-      <!-- Los corderitos -->
+  <div class="pad song">
+    <div class="cover">
+      <img
+        id="song-cover"
+        src="assets/img/fav-music/sorairodays.webp"
+        alt="Portada de la canción"
+      >
+    </div>
+
+    <div class="sinfo">
+      <b id="song-title">Sorairo days</b>
+      <span id="song-artist">Shoko Nakagawa</span>
+      <div class="eq" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="pad pad--sin-arriba">
+    <a class="btn" id="btn-spotify" href="https://open.spotify.com/intl-es/track/1G1Q9FF7HuE8lyqfxczugz?si=6ef49e67a0a74053" target="_blank" rel="noopener noreferrer">
+      ESCUCHAR EN SPOTIFY →
+    </a>
+  </div>
+</article>
+      <!-- CORDERITOS -->
       <article class="card dark card--visible">
         <h2 class="bar">&gt;&gt; LOS CORDERITOS</h2>
+
         <div class="pad texto-claro">
-          <p>La comunidad oficial. Pasá por el chat, sumate al Discord y subí la montaña con nosotros.</p>
-          <a class="btn btn--lima" href="https://discord.com/invite/B7VHwdbHeR">UNIRME →</a>
+          <p>
+            La comunidad oficial. Sumate al Discord para hablar con los demas corderitos
+            y jugar con nosotros.
+          </p>
+
+          <a class="btn btn--lima" href="https://discord.com/invite/B7VHwdbHeR">
+            UNIRME →
+          </a>
         </div>
+
         <span class="sticker sticker--oveja-der" aria-hidden="true">🐑</span>
       </article>
+
     </section>
 
-    <!-- ============ COLUMNA CENTRAL: bienvenida, novedad, qué hago ============ -->
+    <!-- COLUMNA CENTRAL -->
     <section class="col">
 
-      <!-- Bienvenida -->
+      <!-- SOBRE MÍ -->
       <article class="card card--visible">
         <div class="pad">
-          <h2 class="title">Sobre mi</h2>
+          <h2 class="title">Sobre mí</h2>
+
           <div class="scroll">
-            Halloo!! Soy Leanfo un carnero que escala. Hago stream sobre videojuegos variados y vemos videos sobre cualquier cosa.
-            Acá vas a encontrar mis redes, mis gustos, mis últimos videos o streams y la comunidad oficial: <b>los corderitos</b>.
-            Horario de streams: capaz todos los días? a las 18:00 hs arg
+            Halloo!! Soy Leanfo, un carnero que escala.
+            Hago stream sobre videojuegos variados y vemos videos
+            sobre cualquier cosa.
+
+            Acá vas a encontrar mis redes, mis gustos, mis últimos
+            videos o streams y la comunidad oficial: <b>los corderitos</b>.
+
+            Horario de streams: capaz todos los días a las 18:00 hs ARG.
           </div>
         </div>
-        <svg class="sticker sticker--estrella spin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+
+        <svg class="sticker sticker--estrella spin" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+        </svg>
       </article>
 
-      <!-- Última novedad: directo si estoy en vivo, y si no, botones al último video / VOD.
-           Lo maneja js/main.js -->
-      <article class="card grey card--visible" id="novedad">
-        <h2 class="bar">&gt;&gt; ÚLTIMA NOVEDAD</h2>
-        <div class="pad">
-          <div class="directo">
-            <div class="directo__player" id="twitch-embed"></div>
-            <span class="directo__badge">🔴 EN DIRECTO</span>
-            <div class="directo__estado" id="directo-estado">
-              <b id="directo-titulo">Comprobando si hay directo…</b>
-              <span id="directo-detalle"></span>
-              <a class="btn" id="btn-canal" href="#" hidden>VER CANAL →</a>
-            </div>
-          </div>
-          <div class="directo__botones">
-            <a class="btn" id="btn-video" href="#">▶ ÚLTIMO VIDEO</a>
-            <a class="btn" id="btn-vod" href="#">📺 ÚLTIMO VOD</a>
-          </div>
-        </div>
-        <span class="sticker sticker--new" aria-hidden="true"><span class="big big--sm">NEW!</span></span>
-      </article>
+      <!-- ÚLTIMA NOVEDAD -->
+        <article class="card grey card--visible" id="novedad">
+           <h2 class="bar">&gt;&gt; ÚLTIMA NOVEDAD</h2>
 
-      <!-- Lo que hago -->
+  <div class="pad">
+    <div class="directo">
+      <div class="directo__player" id="twitch-embed"></div>
+
+      <span class="directo__badge">🔴 EN DIRECTO</span>
+
+      <div class="directo__estado" id="directo-estado">
+        <b id="directo-titulo">Comprobando canal...</b>
+        <span id="directo-detalle">Un momento...</span>
+      </div>
+    </div>
+
+    <div class="directo__botones">
+      <a class="btn" id="btn-canal" href="#">
+        ENTRAR AL STREAM →
+      </a>
+
+              <a class="btn" id="btn-video" href="#">
+             ▶ ÚLTIMO VIDEO
+            </a>
+          </div>
+          </div>
+     </article>
+
+      <!-- QUE HAGO ACTUALMENTE -->
       <article class="card dark">
-        <h2 class="bar">&gt;&gt; Que hago actualmente</h2>
+        <h2 class="bar">&gt;&gt; QUE HAGO ACTUALMENTE</h2>
+
         <div class="pad texto-claro">
-          Actualmente estoy intentando terminar algunos juegos, aprendiendo a editar para mis proximos videos y preparando nuevas cosas para el canal.
+          Actualmente estoy intentando terminar algunos juegos,
+          aprendiendo a editar para mis próximos videos y preparando
+          nuevas cosas para el canal.
         </div>
       </article>
+
     </section>
 
-    <!-- ============ COLUMNA DERECHA: favs ============ -->
+    <!-- COLUMNA DERECHA -->
     <section class="col">
-      <div class="centrado"><span class="big">FAVS!</span></div>
+
+      <div class="centrado">
+        <span class="big">FAVS!</span>
+      </div>
 
       <article class="card dark card--favs">
 
-        <!-- Animes -->
+        <!-- ANIMES -->
         <h2 class="bar bar--sm">&gt;&gt; ANIMES</h2>
+
         <div class="pad grilla grilla--poster">
-          <div class="tile"><img src="assets/img/fav-series/onepi.webp" alt="One Piece" loading="lazy"></div>
-          <div class="tile"><img src="assets/img/fav-series/hnk.webp" alt="Houseki no kuni" loading="lazy"></div>
-          <div class="tile"><img src="assets/img/fav-series/rezro.webp" alt="Re zero" loading="lazy"></div>
-          <div class="tile"><img src="assets/img/fav-series/gurlaga.webp" alt="Gurren Lagann" loading="lazy"></div>
-          <div class="tile"><img src="assets/img/fav-series/descarga (23).webp" alt="Gundam TWFM" loading="lazy"></div>
-          <div class="tile"><img src="assets/img/fav-series/nan.webp" alt="Nana" loading="lazy"></div>
+          <div class="tile">
+            <img src="assets/img/fav-series/onepi.webp" alt="One Piece" loading="lazy">
+          </div>
+
+          <div class="tile">
+            <img src="assets/img/fav-series/hnk.webp" alt="Houseki no Kuni" loading="lazy">
+          </div>
+
+          <div class="tile">
+            <img src="assets/img/fav-series/rezro.webp" alt="Re:Zero" loading="lazy">
+          </div>
+
+          <div class="tile">
+            <img src="assets/img/fav-series/gurlaga.webp" alt="Gurren Lagann" loading="lazy">
+          </div>
+
+          <div class="tile">
+            <img src="assets/img/fav-series/descarga (23).webp" alt="Gundam TWFM" loading="lazy">
+          </div>
+
+          <div class="tile">
+            <img src="assets/img/fav-series/nan.webp" alt="Nana" loading="lazy">
+          </div>
         </div>
 
-        <!-- Artistas (todavía con recuadros de relleno).
-             Para poner fotos: <div class="tile"><img src="assets/img/fav-artistas/nombre.webp" alt="Nombre del artista" loading="lazy"></div> -->
+        <!-- ARTISTAS -->
         <h2 class="bar bar--sm bar--plana">&gt;&gt; ARTISTAS</h2>
+
         <div class="pad grilla">
-          <div class="tile"><img src="assets/img/fav-music/blast.webp" alt="Nana" loading="lazy"></div>
-          <div class="tile"><img src="assets/img/fav-music/mcr.webp" alt="Nana" loading="lazy"></div>
-          <div class="tile"><img src="assets/img/fav-music/violentvira.webp" alt="Nana" loading="lazy"></div>
+          <div class="tile">
+            <img src="assets/img/fav-music/blast.webp" alt="Blast" loading="lazy">
+          </div>
+
+          <div class="tile">
+            <img src="assets/img/fav-music/mcr.webp" alt="My Chemical Romance" loading="lazy">
+          </div>
+
+          <div class="tile">
+            <img src="assets/img/fav-music/violentvira.webp" alt="Violent Vira" loading="lazy">
+          </div>
         </div>
 
-        <!-- Juegos -->
+        <!-- JUEGOS -->
         <h2 class="bar bar--sm bar--plana">&gt;&gt; JUEGOS</h2>
+
         <div class="pad grilla grilla--poster">
-          <div class="tile"><img src="assets/img/fav-games/zeldabotw.webp" alt="Zelda: Breath of the Wild" loading="lazy"></div>
-          <div class="tile"><img src="assets/img/fav-games/silengil.webp" alt="Silent Hill 2" loading="lazy"></div>
-          <div class="tile"><img src="assets/img/fav-games/darsoul.webp" alt="Dark Souls 2" loading="lazy"></div>
-          <div class="tile"><img src="assets/img/fav-games/jolow.webp" alt="Hollow Knight" loading="lazy"></div>
-          <div class="tile"><img src="assets/img/fav-games/caim.webp" alt="Cairn" loading="lazy"></div>
-          <div class="tile"><img src="assets/img/fav-games/milk.webp" alt="Milk" loading="lazy"></div>
+          <div class="tile">
+            <img src="assets/img/fav-games/zeldabotw.webp" alt="Zelda Breath of the Wild" loading="lazy">
+          </div>
+
+          <div class="tile">
+            <img src="assets/img/fav-games/silengil.webp" alt="Silent Hill 2" loading="lazy">
+          </div>
+
+          <div class="tile">
+            <img src="assets/img/fav-games/darsoul.webp" alt="Dark Souls 2" loading="lazy">
+          </div>
+
+          <div class="tile">
+            <img src="assets/img/fav-games/jolow.webp" alt="Hollow Knight" loading="lazy">
+          </div>
+
+          <div class="tile">
+            <img src="assets/img/fav-games/caim.webp" alt="Cairn" loading="lazy">
+          </div>
+
+          <div class="tile">
+            <img src="assets/img/fav-games/milk.webp" alt="Milk" loading="lazy">
+          </div>
         </div>
+
       </article>
     </section>
 
   </main>
 
-  <footer>© 2026 LEANFOSPACE · clics de hoy: <b id="cnt">0</b></footer>
+  <footer>
+    © 2026 LEANFOSPACE · clics de hoy: <b id="cnt">0</b>
+  </footer>
+
 </div>
 
-<!-- Script oficial de Twitch (necesario para saber si estás en directo) y el tuyo -->
-<script src="https://embed.twitch.tv/embed/v1.js"></script>
+<script src="https://player.twitch.tv/js/embed/v1.js"></script>
 <script src="js/main.js"></script>
+
 </body>
 </html>
