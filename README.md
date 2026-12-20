@@ -18,10 +18,10 @@ No busco crear una página convencional, sino un espacio que refleje mi personal
 
 - **Perfil:** una pequeña presentación de Leanfo_.
 - **Enlaces:** mis redes y plataformas.
-- **Última canción:** música que estoy escuchando.
-- **Los corderitos:** la comunidad y sus espacios.
+- **Cancion mas escuchada:** mi cancion mas escuchada.
+- **Los corderitos:** Enlace al discord de la comunidad.
 - **Última novedad:** mis streams y videos recientes.
-- **Diario de expedición:** actualizaciones, proyectos y aventuras.
+- **Que hago actualmente:** actualizaciones de lo que hago, proyectos y mas.
 - **FAVS:** series, anime, música y videojuegos que me gustan.
 
 ---
@@ -61,14 +61,19 @@ LEANFOSPACE/
 ├── index.html
 │
 ├── css/
-│   ├── style.css
-│   └── responsive.css
+│   └── style.css
+│   
 │
 ├── js/
 │   └── main.js
 │
 ├── assets/
+│   ├── audio
+│       └──beeh.mp3
 │   └── img/
+│       ├── favs music
+│       ├── favs series
+│       ├── favs games
 │       └── background.webp
 │
 └── README.md
